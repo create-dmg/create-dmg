@@ -68,7 +68,9 @@ All contents of source\_folder will be copied into the disk image.
 - **--encrypt:** enable encryption for the resulting disk image (AES-256 - you will be prompted for password)
 - **--encrypt-aes128:** enable encryption for the resulting disk image (AES-128 - you will be prompted for password)
 - **--add-file \<target_name\> \<file|folder\> \<x\> \<y\>:** add additional file or folder (can be used multiple times)
-- **--disk-image-size \<x\>:** set the disk image size manually to x MB
+- **--disk-image-size \<x\>:** request an initial image size of x MiB.
+    Before mounting, create-dmg adds space for `--add-file` entries and 20 MiB for resources.
+    It increases the size further if `hdiutil resize -limits` reports a higher minimum.
 - **--hdiutil-verbose:** execute hdiutil in verbose mode
 - **--hdiutil-quiet:** execute hdiutil in quiet mode
 - **--hdiutil-retries \<x\>:** specify the number of retries for the "Resource busy" error from "hdiutil create" and "hdiutil detach" (default is 5)

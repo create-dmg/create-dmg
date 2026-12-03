@@ -139,7 +139,7 @@ Options:
   --add-file <target_name> <file>|<folder> <x> <y>
       add additional file or folder (can be used multiple times)
   --disk-image-size <x>
-      set the disk image size manually to x MB
+      request an initial image size of x MiB (the mounted volume can be larger)
   --hdiutil-verbose
       execute hdiutil in verbose mode
   --hdiutil-quiet
@@ -487,11 +487,14 @@ if [[ -n "$ADD_FILE_SOURCES" ]]; then
 fi
 
 # Add extra space for additional resources
-DISK_IMAGE_SIZE=$(expr $DISK_IMAGE_SIZE + 20)
+RESOURCE_SPACE_MIB=20
+DISK_IMAGE_SIZE=$(expr $DISK_IMAGE_SIZE + $RESOURCE_SPACE_MIB)
+echo "Estimated writable image size is ${DISK_IMAGE_SIZE} MiB, including ${RESOURCE_SPACE_MIB} MiB for resources."
 
 # Make sure target image size is within limits
 MIN_DISK_IMAGE_SIZE=$(hdiutil resize -limits "${DMG_TEMP_NAME}" | awk 'NR=1{print int($1/2048+1)}')
 if [ $MIN_DISK_IMAGE_SIZE -gt $DISK_IMAGE_SIZE ]; then
+	echo "Increasing image size to ${MIN_DISK_IMAGE_SIZE} MiB to meet the hdiutil resize minimum."
 	DISK_IMAGE_SIZE=$MIN_DISK_IMAGE_SIZE
 fi
 
